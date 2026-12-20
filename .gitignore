@@ -1,0 +1,8 @@
+# 저장소 전체 공통 (web/, api/ 안에도 각자 .gitignore가 있어요)
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+.claude/.stop-attempts

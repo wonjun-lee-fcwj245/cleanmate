@@ -1,6 +1,5 @@
 package com.cleanmate.api.health;
 
-import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -9,8 +8,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class HealthController {
 
+    // Map 대신 레코드로 응답 모양을 고정하면 API 스펙(OpenAPI)에 필드가 정확히 나옵니다.
+    public record HealthResponse(String status, String service) {}
+
     @GetMapping("/api/health")
-    public Map<String, String> health() {
-        return Map.of("status", "ok", "service", "cleanmate-api");
+    public HealthResponse health() {
+        return new HealthResponse("ok", "cleanmate-api");
     }
 }

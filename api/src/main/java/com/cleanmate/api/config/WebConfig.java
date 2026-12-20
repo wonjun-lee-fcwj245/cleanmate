@@ -37,6 +37,8 @@ public class WebConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/api/health", "/api/auth/**").permitAll()
+                        // API 스펙 문서(OpenAPI). 프론트 타입 자동 생성에 씁니다. 운영에서는 설정으로 끌 예정
+                        .requestMatchers("/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(

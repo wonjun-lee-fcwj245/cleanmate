@@ -1,6 +1,5 @@
 package com.cleanmate.api.common;
 
-import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -11,12 +10,12 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<Map<String, String>> handleApi(ApiException e) {
-        return ResponseEntity.status(e.getStatus()).body(Map.of("code", e.getCode()));
+    public ResponseEntity<ErrorResponse> handleApi(ApiException e) {
+        return ResponseEntity.status(e.getStatus()).body(new ErrorResponse(e.getCode()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> handleValidation(MethodArgumentNotValidException e) {
-        return ResponseEntity.badRequest().body(Map.of("code", "VALIDATION"));
+    public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException e) {
+        return ResponseEntity.badRequest().body(new ErrorResponse("VALIDATION"));
     }
 }

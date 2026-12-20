@@ -5,6 +5,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
+  // 배포용: 실행에 필요한 파일만 .next/standalone 에 모아서 Docker 이미지를 작게 만듭니다.
+  output: "standalone",
   turbopack: {
     rules: {
       "*.css": {
