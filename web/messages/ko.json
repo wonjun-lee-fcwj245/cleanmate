@@ -1,0 +1,46 @@
+{
+  "home": {
+    "titleLine1": "청소 견적,",
+    "titleHighlight": "한 번에",
+    "titleLine2": "비교하세요",
+    "lead": "요청 한 번으로 여러 클리너의 견적을 받아요.",
+    "cta": "견적 요청하기",
+    "tagWaiting": "견적 대기",
+    "tagClosed": "마감",
+    "login": "로그인",
+    "signup": "회원가입",
+    "myPage": "마이페이지"
+  },
+  "auth": {
+    "loginTitle": "로그인",
+    "signupTitle": "회원가입",
+    "meTitle": "마이페이지",
+    "email": "이메일",
+    "password": "비밀번호",
+    "name": "이름",
+    "roleLabel": "가입 유형",
+    "roleCustomer": "고객",
+    "rolePartner": "클리너",
+    "loginButton": "로그인",
+    "signupButton": "회원가입",
+    "logout": "로그아웃",
+    "noAccount": "계정이 없으신가요?",
+    "haveAccount": "이미 계정이 있으신가요?",
+    "role": {
+      "CUSTOMER": "고객",
+      "PARTNER": "클리너",
+      "ADMIN": "관리자"
+    },
+    "errors": {
+      "required": "필수 입력입니다",
+      "email": "이메일 형식이 올바르지 않아요",
+      "passwordMin": "비밀번호는 8자 이상이어야 해요",
+      "EMAIL_TAKEN": "이미 가입된 이메일이에요",
+      "INVALID_CREDENTIALS": "이메일 또는 비밀번호가 맞지 않아요",
+      "VALIDATION": "입력값을 확인해 주세요",
+      "ROLE_NOT_ALLOWED": "선택할 수 없는 가입 유형이에요",
+      "NETWORK": "서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요",
+      "UNKNOWN": "문제가 생겼어요. 잠시 후 다시 시도해 주세요"
+    }
+  }
+}

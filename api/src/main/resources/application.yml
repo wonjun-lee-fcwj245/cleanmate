@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: cleanmate-api
+  datasource:
+    # 개발용: 파일 대신 메모리에 임시로 저장되는 H2 DB (서버를 끄면 데이터가 사라집니다)
+    url: jdbc:h2:mem:cleanmate;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update   # 개발 중에는 엔티티(클래스)에 맞춰 테이블을 자동 생성
+    open-in-view: false
+
+server:
+  port: 8080
+
+# 웹 화면(Next.js)의 주소. 브라우저가 이 주소에서 API를 호출하는 것을 허용합니다.
+cleanmate:
+  cors-allowed-origin: http://localhost:3000
+  # JWT 서명 키 (32자 이상). 개발용 기본값이며, 운영에서는 반드시 환경변수 JWT_SECRET으로 교체합니다.
+  jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+  jwt-expire-hours: 168

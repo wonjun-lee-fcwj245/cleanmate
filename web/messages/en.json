@@ -1,0 +1,46 @@
+{
+  "home": {
+    "titleLine1": "Cleaning quotes,",
+    "titleHighlight": "compare",
+    "titleLine2": "in one go",
+    "lead": "Send one request and get quotes from several cleaners.",
+    "cta": "Request a quote",
+    "tagWaiting": "Awaiting quotes",
+    "tagClosed": "Closed",
+    "login": "Log in",
+    "signup": "Sign up",
+    "myPage": "My page"
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "signupTitle": "Sign up",
+    "meTitle": "My page",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "roleLabel": "I am a",
+    "roleCustomer": "Customer",
+    "rolePartner": "Cleaner",
+    "loginButton": "Log in",
+    "signupButton": "Sign up",
+    "logout": "Log out",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "role": {
+      "CUSTOMER": "Customer",
+      "PARTNER": "Cleaner",
+      "ADMIN": "Admin"
+    },
+    "errors": {
+      "required": "This field is required",
+      "email": "Enter a valid email address",
+      "passwordMin": "Password must be at least 8 characters",
+      "EMAIL_TAKEN": "This email is already registered",
+      "INVALID_CREDENTIALS": "Incorrect email or password",
+      "VALIDATION": "Please check your input",
+      "ROLE_NOT_ALLOWED": "This account type is not available",
+      "NETWORK": "Cannot reach the server. Please try again later.",
+      "UNKNOWN": "Something went wrong. Please try again later."
+    }
+  }
+}

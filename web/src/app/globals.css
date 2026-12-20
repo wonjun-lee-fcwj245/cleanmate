@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/*
+  디자인 토큰 = 색·모서리 같은 "디자인 값"을 한 곳에 모아둔 것.
+  앞으로 모든 화면은 이 값을 가져다 쓰기 때문에, 여기만 바꾸면 사이트 전체가 바뀝니다.
+*/
+:root {
+  --cta: #1e5eff; /* 코발트 블루 (버튼·강조) */
+  --accent-soft: #eef3ff;
+  --background: #ffffff;
+  --surface-2: #f2f4f6;
+  --foreground: #191f28;
+  --muted: #6b7684;
+  --line: #e5e8eb;
+}
+
+/* Tailwind에게 "이 이름으로 위 값을 쓰겠다"고 알려주는 부분.
+   이렇게 하면 className="bg-cta text-muted rounded-card" 처럼 쓸 수 있어요. */
+@theme inline {
+  --color-cta: var(--cta);
+  --color-accent-soft: var(--accent-soft);
+  --color-background: var(--background);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --radius-card: 8px; /* 카드·버튼·칩 */
+  --radius-tag: 6px; /* 작은 태그 */
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
