@@ -1,9 +1,6 @@
 {
   "home": {
-    "titleLine1": "Cleaning quotes,",
-    "titleHighlight": "compare",
-    "titleLine2": "in one go",
-    "lead": "Send one request and get quotes from several cleaners. You can also pick cleaners who speak Korean.",
+    "lead": "Post one request and several cleaners send quotes with GST included. You can also choose cleaners who speak Korean.",
     "cta": "Request a quote",
     "login": "Log in",
     "signup": "Sign up",
@@ -13,22 +10,40 @@
     "steps": {
       "request": {
         "title": "Send a request",
-        "desc": "Answer 6 short questions. Only your suburb is shown to cleaners."
+        "desc": "Answer 6 questions: type of clean, suburb, home size, date and more."
       },
       "compare": {
         "title": "Compare quotes",
-        "desc": "See price, inclusions and ratings side by side."
+        "desc": "See price, inclusions and reviews side by side, then pick one."
       },
       "book": {
-        "title": "Book and pay by transfer",
-        "desc": "Your booking is confirmed once payment is received."
+        "title": "Book by bank transfer",
+        "desc": "Once payment is received, your booking is confirmed and the cleaner gets your address."
       }
     },
-    "badge": "Cleaning quotes for Sydney's Korean community",
     "ctaPartner": "Start as a cleaner",
     "searchPlaceholder": "What cleaning do you need?",
     "recommended": "Recommended cleaners",
-    "recentReviews": "Recent reviews"
+    "recentReviews": "Recent reviews",
+    "eyebrow": "Cleaning quotes in Sydney",
+    "headline1": "Before you hand over your keys,",
+    "headline2": "compare quotes and reviews",
+    "promises": {
+      "verified": {
+        "title": "Only checked cleaners can quote",
+        "desc": "Our team checks ABN, ID and liability insurance before a cleaner can start."
+      },
+      "address": {
+        "title": "Only your suburb is shown until you book",
+        "desc": "Your full address goes only to the cleaner you book."
+      },
+      "price": {
+        "title": "Prices include GST from the start",
+        "desc": "Any extra costs are written in the quote. Your booking is confirmed once payment is received."
+      }
+    },
+    "exampleTitle": "What a quote looks like",
+    "exampleDesc": "This is an example. Real cleaners and prices depend on your request."
   },
   "auth": {
     "loginTitle": "Log in",

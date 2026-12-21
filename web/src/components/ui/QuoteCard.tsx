@@ -18,19 +18,24 @@ export default function QuoteCard({
   quote,
   selected = false,
   highlight,
+  example = false,
 }: {
   quote: Quote;
   selected?: boolean;
   highlight?: Highlight;
+  example?: boolean; // 랜딩의 "예시" 카드처럼 누를 필요가 없을 때: 버튼 대신 그냥 상자로 그립니다
 }) {
   const t = useTranslations("service");
   const format = useFormatter();
   const { cleaner } = quote;
 
+  // 누를 수 있는 카드는 <button>, 보여 주기만 하는 카드는 <article> (화면 읽기 프로그램이 헷갈리지 않게)
+  const Box = example ? "article" : "button";
   return (
-    <button
-      type="button"
-      aria-pressed={selected}
+    <Box
+      {...(example
+        ? {}
+        : { type: "button" as const, "aria-pressed": selected })}
       // 테두리 대신 옅은 그림자(shadow-card). 고른 카드만 파란 링을 둘러 한눈에 구분합니다.
       className={`w-full rounded-box bg-background p-4 text-left shadow-card transition-shadow ${
         selected ? "ring-2 ring-cta" : ""
@@ -100,7 +105,7 @@ export default function QuoteCard({
 
       {/* 4) 클리너가 직접 쓴 메모 */}
       <p className="mt-2 text-sm text-muted">{quote.note}</p>
-    </button>
+    </Box>
   );
 }
 
