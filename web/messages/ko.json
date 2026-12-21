@@ -91,13 +91,20 @@
       "fridge": "냉장고"
     },
     "career": "경력 {years}년",
-    "totalQuote": "총 견적 (GST 포함)",
     "selected": "선택됨",
     "language": {
       "korean": "한국어 가능",
       "english": "English"
     },
-    "reviewBy": "{name}에게 맡긴 고객"
+    "reviewBy": "{name}에게 맡긴 고객",
+    "verified": "신원·보험 확인",
+    "reviewsCount": "후기 {count}개",
+    "reviewPhotos": "후기 사진 {count}",
+    "gstIncluded": "GST 포함",
+    "highlight": {
+      "cheapest": "가장 저렴",
+      "topRated": "평점 최고"
+    }
   },
   "preview": {
     "searchPlaceholder": "어떤 청소가 필요하세요?",

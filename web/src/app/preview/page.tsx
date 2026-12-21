@@ -1,7 +1,10 @@
 import { ChevronLeft } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import Button from "@/components/Button";
-import QuoteCard, { formatAud } from "@/components/ui/QuoteCard";
+import QuoteCard, {
+  formatAud,
+  type Highlight,
+} from "@/components/ui/QuoteCard";
 import { quotes } from "@/lib/preview-data";
 
 // 주소 /preview : 견적 비교 화면(U-04)의 "모양만" 미리 보는 화면입니다. 프로토타입의 견적 비교와 같은 배치.
@@ -13,6 +16,15 @@ export default async function PreviewPage() {
   const format = await getFormatter();
   const picked = quotes[0]; // 미리보기에서는 첫 견적을 고른 상태로 보여 줍니다
   const extras = picked.includes.map((s) => ts(`types.${s}`)).join(", ");
+
+  // 견적끼리 비교해 "가장 저렴", "평점 최고"를 하나씩만 붙입니다. 모든 카드가 똑같아 보이지 않도록,
+  // 그리고 고객이 무엇을 기준으로 고를지 바로 보이도록 하기 위함입니다.
+  const cheapestId = [...quotes].sort((a, b) => a.price - b.price)[0].id;
+  const topRatedId = [...quotes].sort(
+    (a, b) => b.cleaner.score - a.cleaner.score,
+  )[0].id;
+  const highlightOf = (id: number): Highlight | undefined =>
+    id === cheapestId ? "cheapest" : id === topRatedId ? "topRated" : undefined;
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
@@ -32,7 +44,12 @@ export default async function PreviewPage() {
       <main className="flex flex-1 flex-col gap-3 bg-canvas px-5 pb-6 pt-2">
         <p className="text-sm text-muted">{t("compareHint", { extras })}</p>
         {quotes.map((q) => (
-          <QuoteCard key={q.id} quote={q} selected={q.id === picked.id} />
+          <QuoteCard
+            key={q.id}
+            quote={q}
+            selected={q.id === picked.id}
+            highlight={highlightOf(q.id)}
+          />
         ))}
       </main>
 
@@ -42,7 +59,9 @@ export default async function PreviewPage() {
           <span className="block text-xs text-muted">
             {picked.cleaner.name}
           </span>
-          <b className="text-lg">{formatAud(format, picked.price)}</b>
+          <b className="text-lg tabular-nums">
+            {formatAud(format, picked.price)}
+          </b>
         </span>
         <Button>{t("book")}</Button>
       </footer>

@@ -49,12 +49,15 @@
 
   /* 모서리: 프로토타입 기준 8px. 칩·검색창은 알약 모양 */
   --radius-card: 8px; /* 카드·버튼·입력칸 */
+  --radius-box: 12px; /* 정보 카드(견적·클리너). 안쪽 버튼(8px)보다 커야 겹쳐 보일 때 자연스럽다 */
   --radius-tag: 6px; /* 작은 상태 태그·사진 */
   --radius-pill: 9999px; /* 칩·검색창 */
   --radius-sheet: 20px; /* 바텀시트 윗모서리 */
 
   /* 그림자: 기본은 테두리로 구분하고, 떠 있는 요소에만 사용 */
   --shadow-float: 0 -4px 16px 0 rgb(25 31 40 / 0.08);
+  /* 정보 카드 그림자: 1px 테두리 대신 아주 옅은 링 + 두 겹의 부드러운 그림자 (.interface-design/system.md "깊이") */
+  --shadow-card: 0 0 0 1px rgb(31 29 26 / 0.06), 0 1px 2px rgb(31 29 26 / 0.05), 0 4px 12px rgb(31 29 26 / 0.04);
 
   --font-sans: var(--font-plex), system-ui, sans-serif;
 }

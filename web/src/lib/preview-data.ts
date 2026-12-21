@@ -23,6 +23,8 @@ export type Cleaner = {
   score: number;
   reviews: number;
   years: number;
+  verified: boolean; // 신원(ID)·배상책임보험 서류를 운영팀이 확인했는지
+  reviewPhotos: number; // 고객이 후기에 올린 사진 수
 };
 
 export type Quote = {
@@ -44,9 +46,9 @@ export type Review = {
 };
 
 export const cleaners: Cleaner[] = [
-  { id: 1, name: "김지은 클린", services: ["moveIn", "moveOut"], score: 4.9, reviews: 128, years: 6 },
-  { id: 2, name: "Sparkle Home", services: ["moveOut", "general"], score: 4.8, reviews: 86, years: 4 },
-  { id: 3, name: "박민수 클리닝", services: ["carpet", "moveIn"], score: 4.7, reviews: 41, years: 3 },
+  { id: 1, name: "김지은 클린", services: ["moveIn", "moveOut"], score: 4.9, reviews: 128, years: 6, verified: true, reviewPhotos: 24 },
+  { id: 2, name: "Sparkle Home", services: ["moveOut", "general"], score: 4.8, reviews: 86, years: 4, verified: true, reviewPhotos: 11 },
+  { id: 3, name: "박민수 클리닝", services: ["carpet", "moveIn"], score: 4.7, reviews: 41, years: 3, verified: false, reviewPhotos: 0 },
 ];
 
 export const quotes: Quote[] = [

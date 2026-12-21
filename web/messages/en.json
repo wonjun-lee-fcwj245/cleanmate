@@ -91,13 +91,20 @@
       "fridge": "Fridge"
     },
     "career": "{years} yrs exp.",
-    "totalQuote": "Total quote (incl. GST)",
     "selected": "Selected",
     "language": {
       "korean": "Speaks Korean",
       "english": "English"
     },
-    "reviewBy": "Customer of {name}"
+    "reviewBy": "Customer of {name}",
+    "verified": "ID & insurance checked",
+    "reviewsCount": "{count} reviews",
+    "reviewPhotos": "{count} review photos",
+    "gstIncluded": "incl. GST",
+    "highlight": {
+      "cheapest": "Lowest price",
+      "topRated": "Top rated"
+    }
   },
   "preview": {
     "searchPlaceholder": "What cleaning do you need?",

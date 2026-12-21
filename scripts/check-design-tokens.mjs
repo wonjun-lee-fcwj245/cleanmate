@@ -4,7 +4,7 @@
 //
 // 검사 항목
 //  1. 색은 토큰만: Tailwind 기본 팔레트(text-red-600 등)와 #hex 직접 사용 금지
-//  2. 모서리는 토큰만: rounded-card / rounded-tag / rounded-pill / rounded-sheet / rounded-full 만 허용
+//  2. 모서리는 토큰만: rounded-card / rounded-box / rounded-tag / rounded-pill / rounded-sheet / rounded-full 만 허용
 //  3. 이모지 금지 (화면 코드와 i18n 메시지 모두)
 //  4. 화면 문구는 i18n으로: .tsx 안의 한글 문자열 금지 (주석은 허용)
 //
@@ -31,8 +31,8 @@ const RULES = [
   },
   {
     id: "radius",
-    re: /\brounded(?:-[trblse]{1,2})?-(?!card\b|tag\b|pill\b|sheet\b|full\b|none\b)[a-z0-9[\]]+/g,
-    msg: "모서리는 rounded-card(12px) / rounded-tag(6px) / rounded-pill / rounded-sheet만 씁니다",
+    re: /\brounded(?:-[trblse]{1,2})?-(?!card\b|box\b|tag\b|pill\b|sheet\b|full\b|none\b)[a-z0-9[\]]+/g,
+    msg: "모서리는 rounded-card(8px) / rounded-box(12px) / rounded-tag(6px) / rounded-pill / rounded-sheet만 씁니다",
     ext: [".tsx", ".ts"],
   },
   {
