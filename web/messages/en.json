@@ -63,5 +63,46 @@
   "locale": {
     "ko": "한국어",
     "en": "EN"
+  },
+  "service": {
+    "types": {
+      "moveOut": "End of lease",
+      "moveIn": "Move-in",
+      "regular": "Regular",
+      "deep": "Deep clean",
+      "window": "Windows",
+      "oven": "Oven",
+      "carpet": "Carpet"
+    },
+    "career": "{years} yrs exp.",
+    "photoLabel": "Photos",
+    "totalQuote": "Total quote",
+    "available": "From {date}",
+    "viewProfile": "View profile",
+    "selected": "Selected"
+  },
+  "preview": {
+    "title": "Service screen preview",
+    "note": "A look-only screen drawn with the new design rules. Everything here is sample data.",
+    "findTitle": "Find a cleaner",
+    "searchPlaceholder": "What cleaning do you need?",
+    "all": "All",
+    "recommended": "Recommended cleaners",
+    "more": "See all",
+    "compareTitle": "Compare quotes",
+    "requestTitle": "2-bedroom end of lease clean",
+    "requestMeta": "Strathfield · Fri, 8 Jan",
+    "quotesArrived": "3 quotes in",
+    "tabQuotes": "Quotes 3",
+    "tabRequest": "Request",
+    "sortRecommended": "Recommended",
+    "sortPrice": "Lowest price",
+    "sortRating": "Top rated",
+    "book": "Book this quote",
+    "tagsTitle": "Status tags",
+    "tagActive": "Awaiting quotes",
+    "tagClosed": "Closed",
+    "tagDone": "Cleaned",
+    "tagProblem": "Issue reported"
   }
 }

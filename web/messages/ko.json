@@ -63,5 +63,46 @@
   "locale": {
     "ko": "한국어",
     "en": "EN"
+  },
+  "service": {
+    "types": {
+      "moveOut": "이사 청소",
+      "moveIn": "입주 청소",
+      "regular": "정기 청소",
+      "deep": "대청소",
+      "window": "창문",
+      "oven": "오븐",
+      "carpet": "카펫"
+    },
+    "career": "경력 {years}년",
+    "photoLabel": "작업 사진",
+    "totalQuote": "총 견적",
+    "available": "{date}부터 가능",
+    "viewProfile": "프로필 보기",
+    "selected": "선택됨"
+  },
+  "preview": {
+    "title": "서비스 화면 미리보기",
+    "note": "새 디자인 규칙으로 그린 모양 확인용 화면이에요. 모든 내용은 가짜 데이터예요.",
+    "findTitle": "클리너 찾기",
+    "searchPlaceholder": "어떤 청소가 필요하세요?",
+    "all": "전체",
+    "recommended": "추천 클리너",
+    "more": "더보기",
+    "compareTitle": "견적 비교",
+    "requestTitle": "2베드룸 이사 청소",
+    "requestMeta": "Strathfield · 1월 8일 (금)",
+    "quotesArrived": "견적 3개 도착",
+    "tabQuotes": "받은 견적 3",
+    "tabRequest": "요청 내용",
+    "sortRecommended": "추천순",
+    "sortPrice": "낮은 가격순",
+    "sortRating": "평점순",
+    "book": "이 견적으로 예약하기",
+    "tagsTitle": "상태 태그",
+    "tagActive": "견적 대기",
+    "tagClosed": "마감",
+    "tagDone": "청소 완료",
+    "tagProblem": "문제 접수"
   }
 }

@@ -63,7 +63,8 @@ AI 에이전트(Claude Code 등)와 사람이 함께 읽는 디자인 규칙서�
 
 ## 4. Component Stylings (부품)
 
-공용 부품은 `web/src/components/`에 있다. 새로 만들기 전에 먼저 있는 부품을 쓴다.
+공용 부품은 `web/src/components/`(버튼·입력칸)와 `web/src/components/ui/`(칩·탭·검색창·상태 태그·별점·프로필·클리너 카드·견적 카드)에 있다. 새로 만들기 전에 먼저 있는 부품을 쓴다.
+모든 부품을 한 화면에서 보려면 개발 서버를 켜고 `/preview`를 연다(가짜 데이터).
 
 ### 버튼 — `Button.tsx`
 | 종류 | 모양 | 상태 |
@@ -96,15 +97,17 @@ AI 에이전트(Claude Code 등)와 사람이 함께 읽는 디자인 규칙서�
 1. 서비스 분류 — `text-xs text-muted` (예: "입주 청소 · 이사 청소")
 2. 이름 — 16px 700
 3. 평점 줄 — `Star`(채움, `text-star fill-star`, 14px) + 평점 `font-semibold` + `(후기 수)` `text-muted` + ` · 경력 N년` `text-muted`
-4. 작업 사진 2~3장 가로 줄, `rounded-tag`, 사진 위 왼쪽 위에 `Caption` 배지(검은 반투명 배경 금지 → `bg-background text-foreground`)
+4. 작업 사진 3칸 가로 줄, `rounded-tag`. 첫 사진 왼쪽 위에 `Caption` 배지(`bg-background`, 검은 반투명 배경은 쓰지 않음). 사진이 없으면 `bg-surface-2` 빈 칸.
 - 카드: `rounded-card border border-line bg-background p-4`. 그림자 없음.
 
 ### 견적 카드 (고객 견적 비교)
 1. 윗줄: 원형 프로필 사진 40px + 이름(600) + 평점 줄(위와 같은 형식)
 2. 금액: `text-xs text-muted` "총 견적" 아래 20px 700 금액
 3. 포함 항목 칩 몇 개(상태 태그 스타일)
-4. 아래: `secondary` "프로필 보기" + `primary` "이 견적 선택"(카드 안에서만 예외적으로 반반 배치)
-- 선택된 견적 카드: 테두리 `border-cta` 2px.
+4. 아래: 높이 44px 테두리 버튼 "프로필 보기" (카드 안에는 파란 채움 버튼을 두지 않는다)
+- 카드를 눌러 고르고, 선택된 카드는 테두리 `border-cta` 2px + 오른쪽 위 "선택됨" 태그.
+- 예약은 화면 아래 고정 바(`shadow-float`)의 `primary` 버튼 하나로 한다.
+- 금액은 호주 달러, `$420`처럼 표시(`currencyDisplay: "narrowSymbol"`).
 
 ### 상단 바
 - 높이 56px, 왼쪽 워드마크 "CleanMate"(`text-cta` 20px 700), 오른쪽 메뉴·언어 전환. 바탕 `bg-background`, 스크롤 시 아래 `border-line`.
