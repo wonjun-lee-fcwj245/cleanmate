@@ -13,6 +13,11 @@
 | foreground | #191F28 | 본문 글자 |
 | muted | #6B7684 | 보조 글자 |
 | line | #E5E8EB | 테두리 |
+| on-cta | #FFFFFF | cta 배경 위 글자 |
+| danger | #DC2626 | 오류 문구·오류 테두리 |
+
+## 자동 검사
+`scripts/check-design-tokens.mjs`가 이 규칙을 검사합니다(`npm run check:design`). 토큰에 없는 색이 필요하면 globals.css와 이 표에 먼저 토큰을 추가하세요.
 
 ## 모양
 - 카드·버튼·칩 모서리 8px (rounded-card), 작은 태그 6px (rounded-tag)

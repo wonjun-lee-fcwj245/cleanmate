@@ -13,10 +13,10 @@ export default function Field({ label, error, ...input }: Props) {
       <input
         {...input}
         className={`w-full rounded-card border bg-background px-3.5 py-3 outline-none focus:border-cta ${
-          error ? "border-red-500" : "border-line"
+          error ? "border-danger" : "border-line"
         }`}
       />
-      {error && <span className="mt-1 block text-sm text-red-600">{error}</span>}
+      {error && <span className="mt-1 block text-sm text-danger">{error}</span>}
     </label>
   );
 }

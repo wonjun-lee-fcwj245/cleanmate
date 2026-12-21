@@ -1,0 +1,14 @@
+# "local" 프로필: H2(메모리) 대신 Postgres를 씁니다. 서버를 꺼도 데이터가 남아요.
+# 켜는 법: IntelliJ 실행 설정 > Active profiles 에 local  (또는 SPRING_PROFILES_ACTIVE=local)
+# 먼저 `docker compose up -d db` 로 DB를 띄워 두세요.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/cleanmate}
+    username: ${DB_USER:cleanmate}
+    password: ${DB_PASSWORD:cleanmate}
+  jpa:
+    hibernate:
+      ddl-auto: update # 다음 단계에서 Flyway(마이그레이션 파일)로 바꿀 예정
+
+cleanmate:
+  cors-allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:3000}

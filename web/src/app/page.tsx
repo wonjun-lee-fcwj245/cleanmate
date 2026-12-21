@@ -36,7 +36,7 @@ export default async function Home() {
       </h1>
       <p className="mt-3 text-muted">{t("lead")}</p>
 
-      <button className="mt-8 w-full rounded-card bg-cta py-3.5 font-semibold text-white">
+      <button className="mt-8 w-full rounded-card bg-cta py-3.5 font-semibold text-on-cta">
         {t("cta")}
       </button>
 

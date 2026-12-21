@@ -55,10 +55,10 @@ export default function LoginForm() {
         error={errors.password?.message}
         {...register("password")}
       />
-      {serverError && <p className="text-sm text-red-600">{serverError}</p>}
+      {serverError && <p className="text-sm text-danger">{serverError}</p>}
       <button
         disabled={isSubmitting}
-        className="w-full rounded-card bg-cta py-3.5 font-semibold text-white disabled:opacity-60"
+        className="w-full rounded-card bg-cta py-3.5 font-semibold text-on-cta disabled:opacity-60"
       >
         {t("loginButton")}
       </button>

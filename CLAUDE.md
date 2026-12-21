@@ -16,9 +16,27 @@
 - 이모지는 UI에 쓰지 않는다.
 - 비밀번호·키는 코드에 넣지 않고 환경변수(`.env`, git 제외)로 둔다.
 
+## 완료 조건 (하네스)
+작업은 `node scripts/verify.mjs`가 통과해야 끝난 것이다. 자세한 구조는 `docs/HARNESS.md`.
+- 파일을 고칠 때마다 hook이 그 파일을 검사한다(eslint, 디자인 규칙, Java 컴파일). 실패 메시지가 오면 바로 고친다.
+- 작업을 끝내려 하면 Stop hook이 verify를 돌린다. 실패하면 로그를 보고 고친 뒤 다시 끝낸다.
+- 검사를 끄거나, 테스트를 지우거나 건너뛰어서 통과시키지 않는다.
+
+## 계약 (영역 사이를 잇는 파일)
+- API를 바꾸면: 백엔드 테스트가 `contracts/openapi.json`을 다시 쓰고, `npm run gen:api`가 `web/src/api/schema.d.ts`를 다시 만든다. 두 파일 모두 커밋한다. 직접 고치지 않는다.
+- 프론트는 API 타입을 손으로 쓰지 않고 `web/src/lib/api.ts`의 `api` 클라이언트와 생성 타입을 쓴다.
+- 응답 DTO는 이름을 `...Response`로 끝낸다(모든 필드가 필수로 계약에 실린다). 오류는 `ApiException(status, "CODE")`로 던지고, 화면 문구는 `auth.errors.CODE` 같은 i18n 키로 둔다.
+- 새 기능에는 `AuthFlowTest`처럼 HTTP 흐름 테스트를 같이 쓴다.
+
+## 백엔드 구조 규칙 (ArchitectureTest가 강제)
+- 컨트롤러는 Repository를 직접 쓰지 않고 Service를 거친다.
+- 컨트롤러는 엔티티를 직접 다루지 않고 DTO(record)로 주고받는다.
+
 ## 실행
 - 웹: `cd web && npm install && npm run dev` → http://localhost:3000
-- API: IntelliJ로 `api` 폴더를 Gradle 프로젝트로 열고 `ApiApplication`을 실행 → http://localhost:8080/api/health  (터미널은 Gradle 설치 시 `cd api && gradle bootRun`)
+- API: IntelliJ로 `api` 폴더를 Gradle 프로젝트로 열고 `ApiApplication`을 실행 → http://localhost:8080/api/health  (터미널: `cd api && ./gradlew bootRun`, Windows는 `gradlew.bat bootRun`)
+- Postgres로 실행: `docker compose up -d db` 후 Active profiles에 `local`
+- 전체를 컨테이너로: `docker compose up --build` (DB + API + 웹)
 
 ## 개발 순서
 1. 기반: 회원가입·로그인, 역할(고객/클리너/관리자), DB, 랜딩·마이페이지

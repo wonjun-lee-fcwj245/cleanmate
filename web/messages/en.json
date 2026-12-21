@@ -42,5 +42,12 @@
       "NETWORK": "Cannot reach the server. Please try again later.",
       "UNKNOWN": "Something went wrong. Please try again later."
     }
+  },
+  "meta": {
+    "description": "Compare cleaning quotes in Sydney"
+  },
+  "locale": {
+    "ko": "한국어",
+    "en": "EN"
   }
 }

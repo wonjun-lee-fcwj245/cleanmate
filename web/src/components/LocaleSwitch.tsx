@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { setLocale } from "@/i18n/actions";
@@ -8,6 +8,7 @@ import { setLocale } from "@/i18n/actions";
 // "use client" = 브라우저에서 실행되는 컴포넌트 (클릭 같은 동작이 필요할 때 붙입니다).
 export default function LocaleSwitch() {
   const current = useLocale();
+  const t = useTranslations("locale");
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
@@ -28,7 +29,7 @@ export default function LocaleSwitch() {
             current === l ? "bg-accent-soft text-cta" : "bg-surface-2 text-muted"
           }`}
         >
-          {l === "ko" ? "한국어" : "EN"}
+          {t(l)}
         </button>
       ))}
     </div>

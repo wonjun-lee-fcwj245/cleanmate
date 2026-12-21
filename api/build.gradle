@@ -27,10 +27,15 @@ dependencies {
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
     runtimeOnly 'com.h2database:h2'                                            // 개발용 내장 DB
     runtimeOnly 'org.postgresql:postgresql'                                    // 운영용 DB
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.17' // API 스펙(OpenAPI) 자동 생성
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'com.tngtech.archunit:archunit-junit5:1.5.1'           // 패키지 구조 규칙 검사
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {
     useJUnitPlatform()
+    // OpenApiContractTest가 API 스펙을 저장할 위치 (저장소 루트의 contracts/openapi.json)
+    systemProperty 'openapi.output', rootProject.file('../contracts/openapi.json').absolutePath
 }
