@@ -25,8 +25,9 @@ export default function LocaleSwitch() {
         <button
           key={l}
           onClick={() => change(l)}
-          className={`rounded-tag px-2 py-1 font-semibold ${
-            current === l ? "bg-accent-soft text-cta" : "bg-surface-2 text-muted"
+          // 알약 모양 칩. 지금 언어만 파란색 (DESIGN.md "칩")
+          className={`h-8 rounded-pill px-3 font-semibold transition-colors ${
+            current === l ? "bg-accent-soft text-cta" : "text-muted"
           }`}
         >
           {t(l)}

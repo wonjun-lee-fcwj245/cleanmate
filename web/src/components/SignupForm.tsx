@@ -7,6 +7,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { signup } from "@/app/actions/auth";
+import Button from "./Button";
 import Field from "./Field";
 
 export default function SignupForm() {
@@ -53,10 +54,11 @@ export default function SignupForm() {
           {(["CUSTOMER", "PARTNER"] as const).map((r) => (
             <label
               key={r}
-              className={`cursor-pointer rounded-card border px-3 py-3 text-center font-semibold ${
+              // 선택된 쪽만 파란 테두리 + 옅은 파란 바탕 (DESIGN.md "칩 > 선택")
+              className={`flex h-[52px] cursor-pointer items-center justify-center rounded-card border font-semibold transition-colors ${
                 role === r
                   ? "border-cta bg-accent-soft text-cta"
-                  : "border-line text-muted"
+                  : "border-line bg-background text-muted"
               }`}
             >
               <input type="radio" value={r} className="sr-only" {...register("role")} />
@@ -82,12 +84,7 @@ export default function SignupForm() {
         {...register("password")}
       />
       {serverError && <p className="text-sm text-danger">{serverError}</p>}
-      <button
-        disabled={isSubmitting}
-        className="w-full rounded-card bg-cta py-3.5 font-semibold text-on-cta disabled:opacity-60"
-      >
-        {t("signupButton")}
-      </button>
+      <Button disabled={isSubmitting}>{t("signupButton")}</Button>
     </form>
   );
 }

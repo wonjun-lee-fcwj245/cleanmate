@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { login } from "@/app/actions/auth";
+import Button from "./Button";
 import Field from "./Field";
 
 export default function LoginForm() {
@@ -56,12 +57,7 @@ export default function LoginForm() {
         {...register("password")}
       />
       {serverError && <p className="text-sm text-danger">{serverError}</p>}
-      <button
-        disabled={isSubmitting}
-        className="w-full rounded-card bg-cta py-3.5 font-semibold text-on-cta disabled:opacity-60"
-      >
-        {t("loginButton")}
-      </button>
+      <Button disabled={isSubmitting}>{t("loginButton")}</Button>
     </form>
   );
 }

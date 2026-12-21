@@ -3,33 +3,59 @@
 /*
   디자인 토큰 = 색·모서리 같은 "디자인 값"을 한 곳에 모아둔 것.
   앞으로 모든 화면은 이 값을 가져다 쓰기 때문에, 여기만 바꾸면 사이트 전체가 바뀝니다.
+  각 토큰을 어디에 쓰는지는 저장소 루트의 DESIGN.md "2. 색과 역할" 표에 있습니다.
 */
 :root {
-  --cta: #1e5eff; /* 코발트 블루 (버튼·강조) */
-  --accent-soft: #eef3ff;
-  --background: #ffffff;
-  --surface-2: #f2f4f6;
-  --foreground: #191f28;
-  --muted: #6b7684;
-  --line: #e5e8eb;
-  --on-cta: #ffffff; /* cta(코발트) 위에 올라가는 글자 */
-  --danger: #dc2626; /* 오류 문구·오류 테두리 */
+  /* 포인트 색 (CleanMate 코발트 블루) */
+  --cta: #1e5eff; /* 주요 버튼·링크·선택 상태 */
+  --cta-pressed: #1a4fd6; /* 주요 버튼을 누르고 있을 때 조금 진하게 */
+  --on-cta: #ffffff; /* 파란 배경 위 글자 */
+  --accent-soft: #eef3ff; /* 선택된 칩·강조 태그 배경 */
+
+  /* 바탕 (아래층 → 위층 순서) */
+  --canvas: #f7f8fa; /* 섹션 구분용 옅은 회색 바탕 */
+  --background: #ffffff; /* 카드·입력칸·기본 바탕 */
+  --surface-2: #f2f4f6; /* 검색창 채움·비활성 태그 */
+
+  /* 글자 */
+  --foreground: #191f28; /* 본문·제목 */
+  --muted: #6b7684; /* 보조 설명 */
+  --subtle: #aeb5be; /* 입력 힌트·비활성 */
+
+  /* 선·상태 */
+  --line: #e5e8eb; /* 테두리·구분선 */
+  --star: #ffb400; /* 별점 아이콘 전용 */
+  --danger: #e5484d; /* 오류·취소 */
+  --success: #12a150; /* 완료·입금 확인 */
 }
 
 /* Tailwind에게 "이 이름으로 위 값을 쓰겠다"고 알려주는 부분.
    이렇게 하면 className="bg-cta text-muted rounded-card" 처럼 쓸 수 있어요. */
 @theme inline {
   --color-cta: var(--cta);
+  --color-cta-pressed: var(--cta-pressed);
+  --color-on-cta: var(--on-cta);
   --color-accent-soft: var(--accent-soft);
+  --color-canvas: var(--canvas);
   --color-background: var(--background);
   --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
   --color-line: var(--line);
-  --color-on-cta: var(--on-cta);
+  --color-star: var(--star);
   --color-danger: var(--danger);
-  --radius-card: 8px; /* 카드·버튼·칩 */
-  --radius-tag: 6px; /* 작은 태그 */
+  --color-success: var(--success);
+
+  /* 모서리: 숨고처럼 조금 더 둥글게(8px → 12px). 칩·검색창은 알약 모양 */
+  --radius-card: 12px; /* 카드·버튼·입력칸 */
+  --radius-tag: 6px; /* 작은 상태 태그·사진 */
+  --radius-pill: 9999px; /* 칩·검색창 */
+  --radius-sheet: 20px; /* 바텀시트 윗모서리 */
+
+  /* 그림자: 기본은 테두리로 구분하고, 떠 있는 요소에만 사용 */
+  --shadow-float: 0 -2px 12px 0 rgb(25 31 40 / 0.06);
+
   --font-sans: var(--font-plex), system-ui, sans-serif;
 }
 
@@ -37,4 +63,5 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  line-height: 1.5;
 }

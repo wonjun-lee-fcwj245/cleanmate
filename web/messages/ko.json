@@ -5,11 +5,25 @@
     "titleLine2": "비교하세요",
     "lead": "요청 한 번으로 여러 클리너의 견적을 받아요.",
     "cta": "견적 요청하기",
-    "tagWaiting": "견적 대기",
-    "tagClosed": "마감",
     "login": "로그인",
     "signup": "회원가입",
-    "myPage": "마이페이지"
+    "myPage": "마이페이지",
+    "brand": "CleanMate",
+    "howTitle": "이렇게 진행돼요",
+    "steps": {
+      "request": {
+        "title": "요청서 작성",
+        "desc": "집 크기와 원하는 날짜를 알려 주세요"
+      },
+      "compare": {
+        "title": "견적 비교",
+        "desc": "여러 클리너의 가격과 후기를 한눈에"
+      },
+      "book": {
+        "title": "예약 확정",
+        "desc": "마음에 드는 클리너를 골라 예약해요"
+      }
+    }
   },
   "auth": {
     "loginTitle": "로그인",

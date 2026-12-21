@@ -5,11 +5,25 @@
     "titleLine2": "in one go",
     "lead": "Send one request and get quotes from several cleaners.",
     "cta": "Request a quote",
-    "tagWaiting": "Awaiting quotes",
-    "tagClosed": "Closed",
     "login": "Log in",
     "signup": "Sign up",
-    "myPage": "My page"
+    "myPage": "My page",
+    "brand": "CleanMate",
+    "howTitle": "How it works",
+    "steps": {
+      "request": {
+        "title": "Send a request",
+        "desc": "Tell us your home size and preferred date"
+      },
+      "compare": {
+        "title": "Compare quotes",
+        "desc": "See prices and reviews from several cleaners"
+      },
+      "book": {
+        "title": "Book",
+        "desc": "Pick the cleaner you like and confirm"
+      }
+    }
   },
   "auth": {
     "loginTitle": "Log in",

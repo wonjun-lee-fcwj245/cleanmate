@@ -2,15 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { logout } from "@/app/actions/auth";
+import Button from "./Button";
 
 export default function LogoutButton() {
   const t = useTranslations("auth");
   return (
-    <button
-      onClick={() => logout()}
-      className="w-full rounded-card border border-line py-3.5 font-semibold"
-    >
+    <Button variant="secondary" onClick={() => logout()}>
       {t("logout")}
-    </button>
+    </Button>
   );
 }
