@@ -37,6 +37,8 @@ if (only !== "api") {
   run("프론트: lint", "npm", ["run", "-s", "lint"], "web");
   run("프론트: 타입체크", "npm", ["run", "-s", "typecheck"], "web");
   run("디자인 규칙 검사", "npm", ["run", "-s", "check:design"], "web");
+  run("i18n 검사: ko/en 키·변수 짝", "node", ["scripts/check-i18n.mjs"], ".");
   if (args.has("--build")) run("프론트: 프로덕션 빌드", "npm", ["run", "-s", "build"], "web");
 }
+if (only === "all") run("스킬 검사: .claude/skills 형식·출처 표기", "node", ["scripts/skills/run-evals.mjs", "--lint"], ".");
 console.log("\n✓ verify 통과");
