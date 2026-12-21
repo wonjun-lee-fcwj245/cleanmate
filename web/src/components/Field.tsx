@@ -12,11 +12,14 @@ export default function Field({ label, error, ...input }: Props) {
       <span className="mb-1.5 block text-sm font-semibold">{label}</span>
       <input
         {...input}
-        className={`w-full rounded-card border bg-background px-3.5 py-3 outline-none focus:border-cta ${
+        // 높이 52px, 힌트 글자는 subtle, 포커스 시 파란 테두리 (DESIGN.md "입력칸")
+        className={`h-[52px] w-full rounded-card border bg-background px-3.5 outline-none transition-colors placeholder:text-subtle focus:border-cta ${
           error ? "border-danger" : "border-line"
         }`}
       />
-      {error && <span className="mt-1 block text-sm text-danger">{error}</span>}
+      {error && (
+        <span className="mt-1.5 block text-sm text-danger">{error}</span>
+      )}
     </label>
   );
 }

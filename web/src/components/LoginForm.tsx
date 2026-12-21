@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { login } from "@/app/actions/auth";
+import Button from "./Button";
 import Field from "./Field";
 
 export default function LoginForm() {
@@ -32,7 +33,9 @@ export default function LoginForm() {
     setServerError("");
     const result = await login(values);
     if (!result.ok) {
-      setServerError(t(`errors.${result.code}` as never) ?? t("errors.UNKNOWN"));
+      setServerError(
+        t(`errors.${result.code}` as never) ?? t("errors.UNKNOWN"),
+      );
       return;
     }
     router.push("/me");
@@ -45,6 +48,7 @@ export default function LoginForm() {
         label={t("email")}
         type="email"
         autoComplete="email"
+        placeholder={t("emailPlaceholder")}
         error={errors.email?.message}
         {...register("email")}
       />
@@ -52,16 +56,14 @@ export default function LoginForm() {
         label={t("password")}
         type="password"
         autoComplete="current-password"
+        placeholder={t("passwordPlaceholder")}
         error={errors.password?.message}
         {...register("password")}
       />
       {serverError && <p className="text-sm text-danger">{serverError}</p>}
-      <button
-        disabled={isSubmitting}
-        className="w-full rounded-card bg-cta py-3.5 font-semibold text-on-cta disabled:opacity-60"
-      >
+      <Button disabled={isSubmitting} className="mt-2">
         {t("loginButton")}
-      </button>
+      </Button>
     </form>
   );
 }

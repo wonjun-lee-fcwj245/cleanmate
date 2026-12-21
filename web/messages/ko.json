@@ -1,15 +1,49 @@
 {
   "home": {
-    "titleLine1": "청소 견적,",
-    "titleHighlight": "한 번에",
-    "titleLine2": "비교하세요",
-    "lead": "요청 한 번으로 여러 클리너의 견적을 받아요.",
+    "lead": "요청서를 올리면 여러 클리너가 GST 포함 금액으로 견적을 보내요. 한국어로 상담할 수 있는 클리너도 골라 볼 수 있어요.",
     "cta": "견적 요청하기",
-    "tagWaiting": "견적 대기",
-    "tagClosed": "마감",
     "login": "로그인",
     "signup": "회원가입",
-    "myPage": "마이페이지"
+    "myPage": "마이페이지",
+    "brand": "CleanMate",
+    "howTitle": "이렇게 진행돼요",
+    "steps": {
+      "request": {
+        "title": "요청서 작성",
+        "desc": "청소 종류, 지역, 집 크기, 날짜 등 6가지 질문에 답해요."
+      },
+      "compare": {
+        "title": "견적 비교",
+        "desc": "금액, 포함 항목, 후기를 나란히 보고 한 곳을 골라요."
+      },
+      "book": {
+        "title": "계좌이체로 예약",
+        "desc": "입금이 확인되면 예약이 확정되고 클리너에게 주소가 전달돼요."
+      }
+    },
+    "ctaPartner": "클리너로 시작하기",
+    "searchPlaceholder": "어떤 청소가 필요하세요?",
+    "recommended": "추천 클리너",
+    "recentReviews": "최근 후기",
+    "eyebrow": "시드니 한인 청소 견적",
+    "headline1": "청소를 맡기기 전에,",
+    "headline2": "견적과 후기부터 비교하세요",
+    "promises": {
+      "verified": {
+        "title": "확인된 클리너만 견적을 보내요",
+        "desc": "ABN, 신분증, 배상책임보험 서류를 운영팀이 확인한 뒤에 활동할 수 있어요."
+      },
+      "address": {
+        "title": "주소는 예약 전까지 suburb만 보여요",
+        "desc": "정확한 주소는 예약이 확정된 클리너에게만 전달돼요."
+      },
+      "price": {
+        "title": "금액은 처음부터 GST 포함으로",
+        "desc": "추가 비용이 있으면 견적에 미리 적혀 있어요. 입금이 확인되면 예약이 확정돼요."
+      }
+    },
+    "exampleTitle": "이런 견적을 받아요",
+    "exampleDesc": "예시 화면이에요. 실제 클리너와 금액은 요청 내용에 따라 달라요."
   },
   "auth": {
     "loginTitle": "로그인",
@@ -41,13 +75,73 @@
       "ROLE_NOT_ALLOWED": "선택할 수 없는 가입 유형이에요",
       "NETWORK": "서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요",
       "UNKNOWN": "문제가 생겼어요. 잠시 후 다시 시도해 주세요"
-    }
+    },
+    "partnerNotice": "클리너는 가입 후 ABN, 신분증, 배상책임보험 서류를 올리면 운영팀이 확인하고 승인해요. 승인 전에는 견적을 보낼 수 없어요.",
+    "namePlaceholder": "홍길동",
+    "emailPlaceholder": "name@example.com",
+    "passwordPlaceholder": "8자 이상",
+    "signupSubmit": "가입하고 시작하기"
   },
   "meta": {
     "description": "시드니 청소 견적 비교 플랫폼"
   },
   "locale": {
     "ko": "한국어",
-    "en": "EN"
+    "en": "EN",
+    "short": {
+      "ko": "KO",
+      "en": "EN"
+    }
+  },
+  "service": {
+    "types": {
+      "moveOut": "퇴거 청소",
+      "moveIn": "입주·이사",
+      "regular": "정기 청소",
+      "window": "창문",
+      "oven": "오븐",
+      "carpet": "카펫",
+      "general": "일반 청소",
+      "office": "사무실",
+      "fridge": "냉장고"
+    },
+    "career": "경력 {years}년",
+    "selected": "선택됨",
+    "language": {
+      "korean": "한국어 가능",
+      "english": "English"
+    },
+    "reviewBy": "{name}에게 맡긴 고객",
+    "verified": "신원·보험 확인",
+    "reviewsCount": "후기 {count}개",
+    "reviewPhotos": "후기 사진 {count}",
+    "gstIncluded": "GST 포함",
+    "highlight": {
+      "cheapest": "가장 저렴",
+      "topRated": "평점 최고"
+    }
+  },
+  "preview": {
+    "searchPlaceholder": "어떤 청소가 필요하세요?",
+    "recommended": "추천 클리너",
+    "compareTitle": "견적 비교",
+    "book": "이 견적으로 예약",
+    "back": "뒤로",
+    "compareHint": "카드를 눌러 고른 뒤 아래에서 예약하세요. 요청한 추가 작업: {extras}"
+  },
+  "tabs": {
+    "label": "하단 메뉴",
+    "home": "홈",
+    "requests": "내 요청",
+    "bookings": "예약",
+    "my": "마이"
+  },
+  "me": {
+    "requests": "내 요청 목록",
+    "bookings": "예약 목록",
+    "places": "내 장소 관리",
+    "terms": "이용 안내·약관",
+    "contact": "운영팀 문의",
+    "language": "언어"
   }
 }
