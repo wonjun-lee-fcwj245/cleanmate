@@ -29,7 +29,7 @@
 |---|---|---|---|
 | 파일 hook | Claude가 파일을 고칠 때마다 | 그 파일만 eslint·디자인 규칙·Java 컴파일 | `scripts/hooks/post-edit.mjs` |
 | 완료 hook | Claude가 작업을 끝내려 할 때 | verify 전체. 실패하면 못 끝내고 고치러 돌아감(최대 3회) | `scripts/hooks/on-stop.mjs` |
-| verify | 사람·Claude·CI 모두 | 백엔드 테스트 → 계약 생성 → 타입 생성 → lint → 타입체크 → 디자인 | `scripts/verify.mjs` |
+| verify | 사람·Claude·CI 모두 | 백엔드 테스트 → 계약 생성 → 타입 생성 → lint → 타입체크 → 디자인 → i18n 짝 → 스킬 형식 | `scripts/verify.mjs` |
 | CI | PR마다 | verify + 프로덕션 빌드 + 계약 최신 여부 + Docker로 Postgres·API·웹 실제 실행 | `.github/workflows/ci.yml` |
 
 hook 설정은 `.claude/settings.json`에 있다. Windows에서도 돌도록 모두 Node 스크립트로 썼다.
@@ -44,3 +44,8 @@ hook 설정은 `.claude/settings.json`에 있다. Windows에서도 돌도록 모
 2. 역할별 서브에이전트 `.claude/agents/` (기획·백엔드·프론트·QA·리뷰)
 3. `/feature <화면ID>` 명령: 스펙 → 백엔드 → 계약 → 프론트 → E2E → PR 을 순서대로 실행
 4. 측정: 기능당 자가 수정 횟수, 소요 시간, CI 통과율 → 포트폴리오 지표
+
+## 5. 스킬 평가 (ECC 도입, `docs/ECC-ADOPTION.md`)
+- `scripts/check-i18n.mjs`: ko/en 키·빈 값·변수 짝. verify에 포함.
+- `scripts/skills/run-evals.mjs --lint`: `.claude/skills` 형식·출처·평가 케이스 존재. verify(전체)에 포함.
+- `scripts/skills/run-evals.mjs --run --k 3`: 스킬 행동 평가(pass@k, pass^k). 토큰을 쓰므로 수동 실행.

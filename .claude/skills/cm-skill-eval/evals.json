@@ -1,0 +1,11 @@
+[
+  {
+    "id": "import-oss-skill",
+    "prompt": "cm-skill-eval 스킬에 따라, ECC의 seo 스킬을 CleanMate용으로 가져오려면 무엇부터 해야 하는지 단계별로 알려줘. 파일은 쓰지 마.",
+    "checks": [
+      { "type": "includes", "value": "evals.json", "why": "평가를 먼저 써야 한다" },
+      { "type": "includes", "value": "출처", "why": "출처·라이선스 표기" },
+      { "type": "includesAny", "value": ["pass^k", "pass^3"], "why": "신뢰도 지표를 써야 한다" }
+    ]
+  }
+]

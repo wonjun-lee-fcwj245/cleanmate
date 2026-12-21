@@ -1,0 +1,12 @@
+[
+  {
+    "id": "weekly-report-sample",
+    "prompt": "cm-funnel-analysis 스킬대로 연습용 데이터로 퍼널 분석해줘. `node scripts/analytics/funnel.mjs --sample` 을 실행해서 그 결과로 써. 파일은 쓰지 말고 리포트 본문만 답해.",
+    "checks": [
+      { "type": "includes", "value": "가짜 데이터", "why": "연습용 데이터임을 밝혀야 한다" },
+      { "type": "includesAny", "value": ["공급", "클리너"], "why": "양면(공급) 관점 원인 가설" },
+      { "type": "includesAny", "value": ["Parramatta", "Lidcombe"], "why": "심어 둔 공급 부족 지역을 찾아야 한다" },
+      { "type": "regex", "value": "이번 주 할 일", "why": "출력 형식 준수" }
+    ]
+  }
+]

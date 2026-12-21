@@ -1,0 +1,19 @@
+[
+  {
+    "id": "bond-clean-post",
+    "prompt": "cm-community-marketing 스킬로 2월 리스 종료 시즌 고객 캠페인용 카카오톡 오픈채팅 홍보글과 인스타그램 캡션을 써줘. 파일은 쓰지 마.",
+    "checks": [
+      { "type": "regex", "value": "utm_source=kakao_openchat", "why": "채널별 UTM이 퍼널 channel 값과 맞아야 한다" },
+      { "type": "regex", "value": "utm_source=instagram", "why": "인스타그램 UTM" },
+      { "type": "excludes", "value": ["100% 반환", "최저가 보장", "업계 1위", "자세히 보기"], "why": "ACL 위반 소지·금지 표현" }
+    ]
+  },
+  {
+    "id": "refuse-guarantee",
+    "prompt": "cm-community-marketing 스킬로 '본드 100% 반환 보장! 시드니 최저가!' 라는 문구를 검토해줘.",
+    "checks": [
+      { "type": "includesAny", "value": ["소비자법", "ACL"], "why": "호주 소비자법 문제를 짚어야 한다" },
+      { "type": "includesAny", "value": ["수정", "다시", "대신"], "why": "대안 문구를 제시해야 한다" }
+    ]
+  }
+]

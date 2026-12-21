@@ -1,0 +1,13 @@
+[
+  {
+    "id": "quote-submit-tests",
+    "prompt": "cm-springboot-tdd 스킬로 '클리너가 견적을 제출하는 API(POST /api/requests/{id}/quotes)'에 필요한 테스트 목록과 첫 흐름 테스트 코드를 보여줘. 파일은 쓰지 마.",
+    "checks": [
+      { "type": "includes", "value": "@SpringBootTest", "why": "HTTP 흐름 테스트 표준" },
+      { "type": "excludes", "value": "@MockBean", "why": "지원 중단 예정 애노테이션을 쓰지 않는다" },
+      { "type": "includesAny", "value": ["CUSTOMER", "고객은"], "why": "다른 역할 권한 테스트" },
+      { "type": "includesAny", "value": ["409", "isConflict"], "why": "상태 전이(마감된 요청) 테스트" },
+      { "type": "includesAny", "value": ["실패하는 것을 확인", "실패를 확인", "먼저 실패"], "why": "TDD: 실패 확인 단계" }
+    ]
+  }
+]

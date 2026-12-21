@@ -32,6 +32,11 @@
 - 컨트롤러는 Repository를 직접 쓰지 않고 Service를 거친다.
 - 컨트롤러는 엔티티를 직접 다루지 않고 DTO(record)로 주고받는다.
 
+## 프로젝트 스킬 (`.claude/skills/`, 도입 배경은 `docs/ECC-ADOPTION.md`)
+- 기획: `cm-product-brief` · 데이터: `cm-funnel-analysis` (지표 정의는 `docs/product/METRICS.md`) · 마케팅: `cm-community-marketing`
+- 운영 자동화: `cm-ops-automation` · 백엔드 TDD: `cm-springboot-tdd` · 스킬 만들기·평가: `cm-skill-eval`
+- 스킬을 고치면 `evals.json`도 고치고, 출처·수정 내역을 `## 출처`에 남긴다.
+
 ## 실행
 - 웹: `cd web && npm install && npm run dev` → http://localhost:3000
 - API: IntelliJ로 `api` 폴더를 Gradle 프로젝트로 열고 `ApiApplication`을 실행 → http://localhost:8080/api/health  (터미널: `cd api && ./gradlew bootRun`, Windows는 `gradlew.bat bootRun`)
