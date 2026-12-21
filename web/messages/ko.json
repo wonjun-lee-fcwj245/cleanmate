@@ -3,7 +3,7 @@
     "titleLine1": "청소 견적,",
     "titleHighlight": "한 번에",
     "titleLine2": "비교하세요",
-    "lead": "요청 한 번으로 여러 클리너의 견적을 받아요.",
+    "lead": "요청 한 번으로 여러 클리너의 견적을 받아요. 한국어로 상담할 수 있는 클리너도 골라 볼 수 있어요.",
     "cta": "견적 요청하기",
     "login": "로그인",
     "signup": "회원가입",
@@ -13,17 +13,22 @@
     "steps": {
       "request": {
         "title": "요청서 작성",
-        "desc": "집 크기와 원하는 날짜를 알려 주세요"
+        "desc": "6단계 질문에 답하면 끝. 주소는 suburb까지만 공개돼요."
       },
       "compare": {
         "title": "견적 비교",
-        "desc": "여러 클리너의 가격과 후기를 한눈에"
+        "desc": "금액, 포함 항목, 평점을 나란히 비교해요."
       },
       "book": {
-        "title": "예약 확정",
-        "desc": "마음에 드는 클리너를 골라 예약해요"
+        "title": "예약·계좌이체",
+        "desc": "입금이 확인되면 예약이 확정돼요."
       }
-    }
+    },
+    "badge": "시드니 한인 청소 견적 비교",
+    "ctaPartner": "클리너로 시작하기",
+    "searchPlaceholder": "어떤 청소가 필요하세요?",
+    "recommended": "추천 클리너",
+    "recentReviews": "최근 후기"
   },
   "auth": {
     "loginTitle": "로그인",
@@ -55,54 +60,66 @@
       "ROLE_NOT_ALLOWED": "선택할 수 없는 가입 유형이에요",
       "NETWORK": "서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요",
       "UNKNOWN": "문제가 생겼어요. 잠시 후 다시 시도해 주세요"
-    }
+    },
+    "partnerNotice": "클리너는 가입 후 ABN, 신분증, 배상책임보험 서류를 올리면 운영팀이 확인하고 승인해요. 승인 전에는 견적을 보낼 수 없어요.",
+    "namePlaceholder": "홍길동",
+    "emailPlaceholder": "name@example.com",
+    "passwordPlaceholder": "8자 이상",
+    "signupSubmit": "가입하고 시작하기"
   },
   "meta": {
     "description": "시드니 청소 견적 비교 플랫폼"
   },
   "locale": {
     "ko": "한국어",
-    "en": "EN"
+    "en": "EN",
+    "short": {
+      "ko": "KO",
+      "en": "EN"
+    }
   },
   "service": {
     "types": {
-      "moveOut": "이사 청소",
-      "moveIn": "입주 청소",
+      "moveOut": "퇴거 청소",
+      "moveIn": "입주·이사",
       "regular": "정기 청소",
-      "deep": "대청소",
       "window": "창문",
       "oven": "오븐",
-      "carpet": "카펫"
+      "carpet": "카펫",
+      "general": "일반 청소",
+      "office": "사무실",
+      "fridge": "냉장고"
     },
     "career": "경력 {years}년",
-    "photoLabel": "작업 사진",
-    "totalQuote": "총 견적",
-    "available": "{date}부터 가능",
-    "viewProfile": "프로필 보기",
-    "selected": "선택됨"
+    "totalQuote": "총 견적 (GST 포함)",
+    "selected": "선택됨",
+    "language": {
+      "korean": "한국어 가능",
+      "english": "English"
+    },
+    "reviewBy": "{name}에게 맡긴 고객"
   },
   "preview": {
-    "title": "서비스 화면 미리보기",
-    "note": "새 디자인 규칙으로 그린 모양 확인용 화면이에요. 모든 내용은 가짜 데이터예요.",
-    "findTitle": "클리너 찾기",
     "searchPlaceholder": "어떤 청소가 필요하세요?",
-    "all": "전체",
     "recommended": "추천 클리너",
-    "more": "더보기",
     "compareTitle": "견적 비교",
-    "requestTitle": "2베드룸 이사 청소",
-    "requestMeta": "Strathfield · 1월 8일 (금)",
-    "quotesArrived": "견적 3개 도착",
-    "tabQuotes": "받은 견적 3",
-    "tabRequest": "요청 내용",
-    "sortRecommended": "추천순",
-    "sortPrice": "낮은 가격순",
-    "sortRating": "평점순",
-    "book": "이 견적으로 예약하기",
-    "tagsTitle": "상태 태그",
-    "tagActive": "견적 대기",
-    "tagClosed": "마감",
-    "tagDone": "청소 완료",
-    "tagProblem": "문제 접수"
+    "book": "이 견적으로 예약",
+    "back": "뒤로",
+    "compareHint": "카드를 눌러 고른 뒤 아래에서 예약하세요. 요청한 추가 작업: {extras}"
+  },
+  "tabs": {
+    "label": "하단 메뉴",
+    "home": "홈",
+    "requests": "내 요청",
+    "bookings": "예약",
+    "my": "마이"
+  },
+  "me": {
+    "requests": "내 요청 목록",
+    "bookings": "예약 목록",
+    "places": "내 장소 관리",
+    "terms": "이용 안내·약관",
+    "contact": "운영팀 문의",
+    "language": "언어"
   }
 }

@@ -33,7 +33,9 @@ export default function LoginForm() {
     setServerError("");
     const result = await login(values);
     if (!result.ok) {
-      setServerError(t(`errors.${result.code}` as never) ?? t("errors.UNKNOWN"));
+      setServerError(
+        t(`errors.${result.code}` as never) ?? t("errors.UNKNOWN"),
+      );
       return;
     }
     router.push("/me");
@@ -46,6 +48,7 @@ export default function LoginForm() {
         label={t("email")}
         type="email"
         autoComplete="email"
+        placeholder={t("emailPlaceholder")}
         error={errors.email?.message}
         {...register("email")}
       />
@@ -53,11 +56,14 @@ export default function LoginForm() {
         label={t("password")}
         type="password"
         autoComplete="current-password"
+        placeholder={t("passwordPlaceholder")}
         error={errors.password?.message}
         {...register("password")}
       />
       {serverError && <p className="text-sm text-danger">{serverError}</p>}
-      <Button disabled={isSubmitting}>{t("loginButton")}</Button>
+      <Button disabled={isSubmitting} className="mt-2">
+        {t("loginButton")}
+      </Button>
     </form>
   );
 }

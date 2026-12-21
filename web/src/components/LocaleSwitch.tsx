@@ -19,19 +19,24 @@ export default function LocaleSwitch() {
     });
   }
 
+  // 프로토타입처럼 "KO · EN" 글자로 표시하고, 지금 언어만 진하게 보여 줍니다.
   return (
-    <div className="flex gap-1 text-sm" aria-busy={pending}>
-      {(["ko", "en"] as const).map((l) => (
-        <button
-          key={l}
-          onClick={() => change(l)}
-          // 알약 모양 칩. 지금 언어만 파란색 (DESIGN.md "칩")
-          className={`h-8 rounded-pill px-3 font-semibold transition-colors ${
-            current === l ? "bg-accent-soft text-cta" : "text-muted"
-          }`}
-        >
-          {t(l)}
-        </button>
+    <div className="flex items-center text-sm" aria-busy={pending}>
+      {(["ko", "en"] as const).map((l, i) => (
+        <span key={l} className="flex items-center">
+          {i > 0 && (
+            <span className="px-0.5 text-subtle" aria-hidden>
+              ·
+            </span>
+          )}
+          <button
+            onClick={() => change(l)}
+            aria-pressed={current === l}
+            className={`min-h-11 px-1 ${current === l ? "font-semibold text-foreground" : "text-muted"}`}
+          >
+            {t(`short.${l}`)}
+          </button>
+        </span>
       ))}
     </div>
   );

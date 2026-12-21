@@ -4,18 +4,19 @@ AI 에이전트(Claude Code 등)와 사람이 함께 읽는 디자인 규칙서�
 화면을 만들거나 고칠 때는 이 문서를 먼저 읽고 그대로 따릅니다.
 형식은 awesome-design-md(Google Stitch DESIGN.md 형식)의 9개 섹션을 따릅니다.
 
-> 참고 서비스: 숨고(생활 서비스 견적 비교). 숨고의 **분위기와 화면 구성 방식**(밝은 바탕, 넉넉한 여백, 둥근 카드, 알약형 칩, 별점이 먼저 보이는 전문가 카드)만 참고했습니다.
-> 숨고의 로고·보라색 브랜드 색·문구·이미지는 쓰지 않습니다. 색은 CleanMate의 코발트 블루를 씁니다.
+> **기준 시안: CleanMate 웹·앱 프로토타입** (https://claude.ai/artifact/TbPJRPLXvFA1RuaMLsrbHf , 원본 `prototype/Main.dc.html`, `Web.dc.html`)
+> 이 문서와 프로토타입이 다르면 프로토타입이 맞습니다. 프로토타입을 바꾸면 이 문서도 함께 고칩니다.
+> 분위기는 숨고(생활 서비스 견적 비교)를 참고했지만, 숨고의 로고·보라색·문구·이미지는 쓰지 않습니다.
 
 ---
 
 ## 1. Visual Theme & Atmosphere (분위기)
 
 - **깔끔·청량·믿음직함.** 흰 바탕에 얇은 회색 테두리, 포인트는 코발트 블루 하나.
-- **정보가 먼저, 장식은 나중.** 그라데이션·큰 그림자·일러스트 남발 금지. 사진(클리너 작업 사진)이 들어갈 자리만 시각적으로 풍부하게.
-- **넉넉한 여백.** 한 화면에 정보를 꽉 채우지 않는다. 섹션 사이 32px 이상.
-- **모바일 우선.** 최대 폭 448px(`max-w-md`) 화면을 먼저 완성하고 넓은 화면은 가운데 정렬.
-- **이모지 사용 안 함.** 아이콘이 필요하면 `lucide-react` 선(line) 아이콘, 두께 기본값.
+- **정보가 먼저, 장식은 나중.** 그라데이션·큰 그림자·일러스트를 쓰지 않는다.
+- **넉넉한 여백.** 섹션 사이 32px 이상.
+- **모바일(앱) 우선, 웹도 함께.** 앱 화면(390px)을 먼저 완성하고, 웹(1280px)은 같은 부품으로 넓게 배치한다.
+- **이모지 사용 안 함.** 아이콘은 `lucide-react` 선(line) 아이콘. 서비스 아이콘은 `text-cta`, 두께 1.8.
 - **한국어 우선, 영어 병기.** 모든 문구는 `web/messages/ko.json`, `en.json`에 넣는다.
 
 ## 2. Color Palette & Roles (색과 역할)
@@ -26,15 +27,15 @@ AI 에이전트(Claude Code 등)와 사람이 함께 읽는 디자인 규칙서�
 | 토큰 | 값 | 클래스 예 | 역할 |
 |---|---|---|---|
 | `cta` | `#1E5EFF` | `bg-cta`, `text-cta` | 주요 버튼, 링크, 강조 글자, 선택 상태 테두리 |
-| `cta-pressed` | `#1A4FD6` | `active:bg-cta-pressed` | 주요 버튼을 누르고 있을 때 |
+| `cta-pressed` | `#1A4FD6` | `active:bg-cta-pressed` | 주요 버튼을 누르고 있을 때, 링크 hover |
 | `on-cta` | `#FFFFFF` | `text-on-cta` | cta 배경 위의 글자 |
-| `accent-soft` | `#EEF3FF` | `bg-accent-soft` | 선택된 칩, 강조 태그 배경 |
+| `accent-soft` | `#EEF3FF` | `bg-accent-soft` | 선택된 칩, 강조 태그, 안내 상자, 진행 중 배너 |
 | `background` | `#FFFFFF` | `bg-background` | 카드·입력칸·기본 화면 바탕 |
-| `canvas` | `#F7F8FA` | `bg-canvas` | 섹션을 구분하는 옅은 회색 바탕, 목록 화면 바탕 |
-| `surface-2` | `#F2F4F6` | `bg-surface-2` | 검색창 채움, 비활성 태그, 보조 버튼 |
+| `canvas` | `#F7F8FA` | `bg-canvas` | 목록·비교 화면 바탕(흰 카드를 올려 구분) |
+| `surface-2` | `#F2F4F6` | `bg-surface-2` | 검색창, 서비스 아이콘 칸, 프로필 동그라미, 포함 항목 태그, 사진 빈 칸 |
 | `foreground` | `#191F28` | `text-foreground` | 본문·제목 글자 |
-| `muted` | `#6B7684` | `text-muted` | 보조 설명, 메타 정보(경력·지역) |
-| `subtle` | `#AEB5BE` | `text-subtle` | 입력 힌트(placeholder), 비활성 글자, 구분점 |
+| `muted` | `#6B7684` | `text-muted` | 보조 설명, 메타 정보, 비선택 탭 |
+| `subtle` | `#AEB5BE` | `text-subtle` | 입력 힌트(placeholder), 검색 아이콘 |
 | `line` | `#E5E8EB` | `border-line` | 카드·입력칸 테두리, 구분선 |
 | `star` | `#FFB400` | `fill-star text-star` | 별점 아이콘만 |
 | `danger` | `#E5484D` | `text-danger`, `border-danger` | 오류 문구, 오류 입력칸, 취소·분쟁 상태 |
@@ -43,126 +44,138 @@ AI 에이전트(Claude Code 등)와 사람이 함께 읽는 디자인 규칙서�
 규칙
 - 한 화면에서 코발트(cta)로 칠한 **채움 버튼은 하나**. 나머지는 테두리 버튼이나 글자 버튼.
 - 가격 숫자는 `foreground` 굵게. 가격을 파랗게 칠하지 않는다(파랑은 "누를 수 있음" 신호).
-- `star`는 별 아이콘 전용. 다른 곳에 노란색을 쓰지 않는다.
+- `star`는 별 아이콘 전용.
 
 ## 3. Typography Rules (글자)
 
-- 글꼴: **IBM Plex Sans KR** (400/500/600/700), `next/font/google`로 불러옴. 대체: `system-ui`.
-- 줄 간격: 본문 1.5, 제목 1.3(`leading-snug`).
-- 숫자(가격·별점)는 굵게, 단위(원·$·건)는 같은 크기 보통 굵기.
+- 글꼴: **IBM Plex Sans KR** (400/500/600/700). 줄 간격 1.5, 제목 1.3. 한국어 줄바꿈은 낱말 단위(`word-break: keep-all`).
 
-| 역할 | 크기 / 굵기 | Tailwind | 쓰는 곳 |
-|---|---|---|---|
-| Display | 28px / 700 | `text-[28px] font-bold leading-snug` | 랜딩 첫 문장 |
-| Title | 22px / 700 | `text-[22px] font-bold` | 화면 제목 |
-| Section | 18px / 700 | `text-lg font-bold` | 섹션 제목("추천 클리너") |
-| Subtitle | 16px / 600 | `font-semibold` | 카드 안 이름, 목록 제목 |
-| Body | 16px / 400 | 기본 | 본문 |
-| Small | 14px / 400~600 | `text-sm` | 보조 설명, 라벨 |
-| Caption | 12px / 500 | `text-xs font-medium` | 배지, 사진 위 라벨, 메타 정보 |
+| 역할 | 크기 / 굵기 | 쓰는 곳 |
+|---|---|---|
+| Display | 28px / 700 | 랜딩 첫 문장, 웹 화면 제목 |
+| Title | 22px / 700 | 로그인·회원가입 제목 |
+| Header | 20px / 700 | 상단 바 워드마크, 탭 화면 제목(마이페이지) |
+| Section | 18px / 700 | 섹션 제목("추천 클리너"), 고정 바 금액 |
+| Price | 20px / 700 | 견적 카드 금액 |
+| Body | 16px / 400~600 | 본문, 카드 안 이름(600), 메뉴 줄 |
+| Button-2 | 15px / 600 | 보조 버튼, 역할 선택 버튼, 검색창 글자 |
+| Small | 14px / 400~600 | 보조 설명, 라벨(600), 글자 버튼 |
+| Icon label | 13px / 400 | 서비스 아이콘 이름, 하단 탭 이름 |
+| Caption | 12px / 600 | 태그, 메타 정보 |
 
 ## 4. Component Stylings (부품)
 
-공용 부품은 `web/src/components/`(버튼·입력칸)와 `web/src/components/ui/`(칩·탭·검색창·상태 태그·별점·프로필·클리너 카드·견적 카드)에 있다. 새로 만들기 전에 먼저 있는 부품을 쓴다.
-모든 부품을 한 화면에서 보려면 개발 서버를 켜고 `/preview`를 연다(가짜 데이터).
+공용 부품: `web/src/components/`(버튼·입력칸·언어 전환·하단 탭)와 `web/src/components/ui/`(칩·검색창·상태 태그·별점·프로필·클리너 카드·견적 카드). 새로 만들기 전에 먼저 있는 부품을 쓴다. 부품 모음은 개발 서버에서 `/preview`.
 
 ### 버튼 — `Button.tsx`
-| 종류 | 모양 | 상태 |
-|---|---|---|
-| `primary` | `bg-cta text-on-cta`, 높이 52px, `rounded-card`, 600 굵기, 가로 꽉 | 누름 `bg-cta-pressed`, 비활성 `opacity-50` |
-| `secondary` | `bg-background border border-line text-foreground` | 누름 `bg-surface-2` |
-| `ghost` | 배경 없음, `text-cta` 600 | 누름 시 밑줄 |
+| 종류 | 모양 |
+|---|---|
+| `primary` | 높이 52px, `rounded-card`, `bg-cta text-on-cta`, 16px 600, 누름 `bg-cta-pressed` |
+| `secondary` | 높이 48px, `rounded-card`, `border-line bg-background`, 15px 600 |
+| `ghost` | 배경 없음, `text-cta` 14px 600, 최소 높이 44px. 로그아웃처럼 약한 행동은 `text-muted` |
 
 ### 입력칸 — `Field.tsx`
-- 라벨(14px 600) 위, 입력칸 아래 오류 문구(14px `text-danger`).
-- 입력칸: 높이 52px, `rounded-card`, `border-line`, 힌트 `placeholder:text-subtle`.
-- 포커스: `border-cta` + 바깥 링 없음. 오류: `border-danger`.
+- 라벨 14px 600, 라벨과 칸 사이 6px. 칸 높이 52px, `rounded-card`, 좌우 14px, 글자 16px.
+- 힌트 `placeholder:text-subtle`, 포커스 `border-cta`, 오류 `border-danger` + 아래 14px `text-danger`.
+
+### 역할 선택(고객/클리너)
+- 두 칸 반반, 높이 48px, `rounded-card`. 선택: `border-cta bg-accent-soft text-cta` 600, 비선택: `border-line text-muted`.
+- 클리너를 고르면 아래에 안내 상자(`bg-accent-soft rounded-card px-3.5 py-3` 14px).
 
 ### 검색창
-- 알약 모양(`rounded-pill`), `bg-surface-2`, 테두리 없음, 왼쪽에 `Search` 아이콘(`text-subtle`), 높이 48px.
+- 높이 48px, `rounded-pill`, `bg-surface-2`, 테두리 없음, 왼쪽 18px 검색 아이콘(`text-subtle`), 글자 15px `text-muted`.
 
-### 칩(필터·선택) — `rounded-pill`
-- 기본: `border border-line bg-background text-foreground`, 14px 500, 좌우 14px 여백.
-- 선택: `border-cta bg-accent-soft text-cta` 600.
+### 칩 — `rounded-pill`
+- 기본: `border-line bg-background`, 14px 500. 선택: `border-cta bg-accent-soft text-cta` 600.
 
-### 상태 태그(작은 배지) — `rounded-tag`
-- 12~14px 600, 좌우 8px.
-- 진행 중/대기: `bg-accent-soft text-cta` · 마감/비활성: `bg-surface-2 text-muted` · 완료: `text-success bg-surface-2` · 문제: `text-danger bg-surface-2`.
+### 태그 — `rounded-tag`
+- 12px 600, 좌우 8px, 위아래 2px.
+- 강조(진행·선택됨·역할·언어): `bg-accent-soft text-cta` · 포함 항목: `bg-surface-2 text-foreground` · 마감: `bg-surface-2 text-muted` · 완료: `text-success` · 문제: `text-danger`.
 
-### 탭
-- 글자 16px 600, 선택된 탭만 `text-foreground` + 아래 2px `foreground` 밑줄, 나머지 `text-subtle`.
-
-### 클리너 카드 (추천·찾기 목록)
-위에서 아래 순서:
-1. 서비스 분류 — `text-xs text-muted` (예: "입주 청소 · 이사 청소")
-2. 이름 — 16px 700
-3. 평점 줄 — `Star`(채움, `text-star fill-star`, 14px) + 평점 `font-semibold` + `(후기 수)` `text-muted` + ` · 경력 N년` `text-muted`
-4. 작업 사진 3칸 가로 줄, `rounded-tag`. 첫 사진 왼쪽 위에 `Caption` 배지(`bg-background`, 검은 반투명 배경은 쓰지 않음). 사진이 없으면 `bg-surface-2` 빈 칸.
-- 카드: `rounded-card border border-line bg-background p-4`. 그림자 없음.
-
-### 견적 카드 (고객 견적 비교)
-1. 윗줄: 원형 프로필 사진 40px + 이름(600) + 평점 줄(위와 같은 형식)
-2. 금액: `text-xs text-muted` "총 견적" 아래 20px 700 금액
-3. 포함 항목 칩 몇 개(상태 태그 스타일)
-4. 아래: 높이 44px 테두리 버튼 "프로필 보기" (카드 안에는 파란 채움 버튼을 두지 않는다)
-- 카드를 눌러 고르고, 선택된 카드는 테두리 `border-cta` 2px + 오른쪽 위 "선택됨" 태그.
-- 예약은 화면 아래 고정 바(`shadow-float`)의 `primary` 버튼 하나로 한다.
-- 금액은 호주 달러, `$420`처럼 표시(`currencyDisplay: "narrowSymbol"`).
+### 프로필 동그라미 — `Avatar.tsx`
+- `rounded-full bg-surface-2 text-muted` 600, 이름 첫 글자. 카드 안 40px, 마이페이지 48px.
 
 ### 상단 바
-- 높이 56px, 왼쪽 워드마크 "CleanMate"(`text-cta` 20px 700), 오른쪽 메뉴·언어 전환. 바탕 `bg-background`, 스크롤 시 아래 `border-line`.
+- 높이 56px, 좌우 20px. 왼쪽 워드마크 "CleanMate"(`text-cta` 20px 700).
+- 랜딩(로그인 전): 오른쪽 글자 버튼 "로그인"(`text-foreground`) · "회원가입"(`text-cta`), 아래 `border-line`.
+- 로그인 후 홈: 오른쪽 언어 전환 "KO · EN"(14px, 현재 언어만 `text-foreground` 600).
+- 하위 화면: 왼쪽 44px 뒤로 버튼 + 제목 16px 600.
+
+### 하단 탭 (앱, 로그인 후) — `BottomTabs.tsx`
+- 높이 64px, 위 `border-line`, 4칸: 홈 · 요청 · 예약 · 마이. 아이콘 위 + 13px 이름 아래.
+- 현재 탭 `text-cta` 700, 나머지 `text-muted` 500. 아직 화면이 없는 탭은 반투명으로 두고 누를 수 없게 한다. 웹(768px 이상)에서는 숨기고 상단 바 메뉴로 대신한다.
+
+### 서비스 아이콘 그리드 (홈)
+- 4열, 세로 간격 16px · 가로 8px. 52px 정사각형 `rounded-card bg-surface-2` 안에 24px `text-cta` 아이콘, 아래 13px 이름.
+
+### 진행 중 요청 배너 (홈)
+- `border-cta bg-accent-soft rounded-card p-4`. 위 12px `text-cta` 600 "진행 중인 요청", 아래 16px 600 내용, 오른쪽 14px 600 `text-cta` 행동.
+
+### 클리너 카드
+1. 서비스 분류 `text-xs text-muted` → 2. 이름 16px 700 → 3. 평점 줄 → 4. 작업 사진 3칸(`rounded-tag bg-surface-2`, 간격 4px, 위 여백 10px)
+- `rounded-card border-line p-4`, 그림자 없음. 앱은 폭 250px 가로 스크롤, 웹은 그리드(최소 240px).
+
+### 평점 줄 — `Rating.tsx`
+- 14px 별(`fill-star`) + 평점 700 + `(후기 수) · 경력 N년` `text-muted`, 14px.
+
+### 후기 카드 (홈)
+- `rounded-card border-line p-4`. 평점 줄(별 + 평점 + `· 서비스 · 지역`), 본문 14px, 아래 12px `text-muted` 작성자.
+
+### 견적 카드 (고객 견적 비교)
+- 카드 전체가 고르기 버튼이다. 카드 안에 따로 버튼을 두지 않는다.
+- 1) 40px 프로필 + 이름 600 + 평점 줄 → 2) 12px `text-muted` "총 견적 (GST 포함)" → 3) 20px 700 금액 → 4) 포함 항목 태그 + 언어 태그(강조) → 5) 14px `text-muted` 한 줄 메모
+- 선택: 테두리 2px `border-cta` + 오른쪽 위 "선택됨" 태그. 비선택: 1px `border-line`.
+- 비교 화면 바탕은 `canvas`. 아래 고정 바: 왼쪽에 고른 클리너 이름(12px `text-muted`)과 금액(18px 700), 오른쪽에 `primary` "이 견적으로 예약".
+- 금액은 호주 달러 `$420`(`currencyDisplay: "narrowSymbol"`).
+
+### 마이페이지 메뉴
+- 프로필 줄: `rounded-card border-line p-4`, 48px 프로필 + 이름 600 옆 역할 태그 + 아래 14px 이메일.
+- 메뉴 줄: 높이 52px, 아래 `border-line`, 16px. 언어 줄은 오른쪽에 "KO · EN" 전환.
+- 로그아웃은 맨 아래 `ghost` + `text-muted`.
 
 ## 5. Layout Principles (배치·간격)
 
-- 4px 단위 간격. 자주 쓰는 값: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40.
-- 화면 좌우 여백 20px(`px-5`). 카드 안 여백 16px(`p-4`).
-- 카드 사이 12px(`gap-3`), 섹션 사이 32~40px(`mt-8`~`mt-10`), 섹션 제목과 내용 사이 12px.
-- 홈 구성 순서: 상단 바 → 검색창 → 카테고리 아이콘 그리드(4열) → 섹션 "추천 클리너"(가로 스크롤 카드) → 이용 안내.
-- 가로로 넘기는 목록은 마지막 카드가 반쯤 보이도록 둬서 "더 있음"을 알린다.
+- 4px 단위. 자주 쓰는 값: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40.
+- 화면 좌우 여백 20px(`px-5`). 카드 안 여백 16px(`p-4`). 카드 사이 12px. 섹션 사이 32~40px.
+- 랜딩 순서: 상단 바 → 소개 태그 → 첫 문장 → 버튼 두 개(견적 요청하기 / 클리너로 시작하기) → "이렇게 진행돼요" 3단계(번호 원 28px).
+- 홈 순서: 상단 바 → 검색창 → 진행 중 요청 배너(있을 때) → 서비스 아이콘 8개 → 추천 클리너 → 최근 후기 → 하단 탭.
 
 ## 6. Depth & Elevation (깊이)
 
-- 기본은 **그림자 없이 테두리(`border-line`)로 구분**한다.
-- 떠 있는 요소(하단 고정 버튼 바, 바텀시트, 토스트)만 `shadow-float` 사용.
-- 층 순서: `canvas`(가장 아래) → `background` 카드 → `shadow-float` 떠 있는 요소.
-- 바텀시트 윗모서리만 둥글게(`rounded-t-sheet`, 20px).
+- 기본은 **그림자 없이 테두리(`border-line`)**로 구분한다.
+- 떠 있는 요소(하단 고정 바, 바텀시트)만 `shadow-float`(위쪽 16px 흐림, 8% 진하기).
+- 층 순서: `canvas` → `background` 카드 → `shadow-float`.
 
 ## 7. Do's and Don'ts
 
 Do
 - 토큰 클래스(`bg-cta`, `text-muted`, `rounded-card`, `rounded-pill`)만 쓴다.
 - 별점·후기 수·경력처럼 신뢰를 주는 숫자를 카드 윗부분에 둔다.
-- 버튼 문구는 "동사로 끝나는 짧은 말"(견적 요청하기, 이 견적 선택).
-- 수정 후 `node scripts/verify.mjs --web`(lint, 타입체크, 디자인 검사)가 통과하는지 확인한다.
+- 버튼 문구는 짧은 동사(견적 요청하기, 이 견적으로 예약).
+- 수정 후 `node scripts/verify.mjs --web`이 통과하는지 확인한다.
 
 Don't
-- 색 값(`#...`, `rgb(...)`)이나 Tailwind 기본 색(`red-500`, `gray-100`, `bg-white`)을 직접 쓰지 않는다.
-- `rounded-lg`, `rounded-xl` 같은 기본 모서리를 쓰지 않는다(토큰만).
-- 이모지, 보라색, 그라데이션 배경을 쓰지 않는다.
-- 숨고의 로고·문구·사진을 가져오지 않는다.
+- 색 값이나 Tailwind 기본 색(`red-500`, `bg-white`)을 직접 쓰지 않는다.
+- `rounded-lg` 같은 기본 모서리를 쓰지 않는다.
+- 이모지, 보라색, 그라데이션을 쓰지 않는다.
 - 한 화면에 채움 파란 버튼을 두 개 이상 두지 않는다.
+- 아직 없는 화면으로 가는 링크를 만들지 않는다(눌러도 아무 일 없는 자리로 둔다).
 
 ## 8. Responsive Behavior (화면 크기)
 
-- 기준 폭 375px. 콘텐츠 최대 폭 448px(`max-w-md mx-auto`).
-- 768px 이상(태블릿·PC)에서도 처음엔 같은 1단 배치를 가운데 정렬로 쓴다(관리자 화면만 예외로 넓게).
-- 누를 수 있는 것은 최소 44×44px.
-- 하단 고정 버튼 바는 아이폰 아래 여백(`pb-[env(safe-area-inset-bottom)]`)을 둔다.
+- 앱 기준 폭 390px, 콘텐츠 최대 448px(`max-w-md`).
+- 웹(768px 이상): 전체 최대 폭 1120px. 로그인·회원가입 같은 입력 화면은 420~480px 가운데. 카드 목록은 그리드(`minmax(240~320px, 1fr)` 자동 채움). 하단 탭 대신 상단 바 메뉴.
+- 누를 수 있는 것은 최소 44×44px. 하단 고정 바는 아이폰 아래 여백(`env(safe-area-inset-bottom)`)을 둔다.
 
 ## 9. Agent Prompt Guide (에이전트용 요약)
 
-빠른 색 참조: 포인트 `cta #1E5EFF` · 글자 `foreground #191F28` · 보조 `muted #6B7684` · 테두리 `line #E5E8EB` · 옅은 바탕 `canvas #F7F8FA` · 별 `star #FFB400`
+빠른 참조: 포인트 `cta #1E5EFF` · 글자 `#191F28` · 보조 `#6B7684` · 테두리 `#E5E8EB` · 회색 칸 `surface-2 #F2F4F6` · 목록 바탕 `canvas #F7F8FA` · 별 `#FFB400` · 모서리 8px · 버튼 52px(보조 48px)
 
-화면을 만들 때 쓸 프롬프트 예
-- "DESIGN.md를 따라 U-04 견적 비교 화면을 만들어. 견적 카드 형식(4장)을 쓰고, 바탕은 canvas, 카드는 background. 문구는 messages에 넣어."
-- "DESIGN.md의 클리너 카드 형식으로 추천 클리너 가로 목록을 만들어. 사진이 없으면 surface-2 빈 칸."
+프롬프트 예
+- "docs/DESIGN.md와 프로토타입의 견적 비교 화면대로 U-04를 만들어. 견적 카드 부품을 쓰고 문구는 messages에 넣어."
 
 확인 명령
 ```
-cd web
-npm run check:design   # scripts/check-design-tokens.mjs: 토큰 밖 색·모서리, 이모지, tsx 안 한글 문구 검사
-npm run lint
-npm run build
+node scripts/verify.mjs --web   # lint, 타입체크, 디자인 검사
+cd web && npm run check:design   # 디자인 검사만 (scripts/check-design-tokens.mjs)
 ```
-
-참고 시안(이전 버전): 디자인 시안 보드 https://claude.ai/artifact/Mi8VkFqn3rv7zcASJMEnJd , 클릭 프로토타입 https://claude.ai/artifact/BwCfWrRufK39vJvMsf6Cba

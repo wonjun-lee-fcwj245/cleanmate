@@ -47,14 +47,14 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
 
-  /* 모서리: 숨고처럼 조금 더 둥글게(8px → 12px). 칩·검색창은 알약 모양 */
-  --radius-card: 12px; /* 카드·버튼·입력칸 */
+  /* 모서리: 프로토타입 기준 8px. 칩·검색창은 알약 모양 */
+  --radius-card: 8px; /* 카드·버튼·입력칸 */
   --radius-tag: 6px; /* 작은 상태 태그·사진 */
   --radius-pill: 9999px; /* 칩·검색창 */
   --radius-sheet: 20px; /* 바텀시트 윗모서리 */
 
   /* 그림자: 기본은 테두리로 구분하고, 떠 있는 요소에만 사용 */
-  --shadow-float: 0 -2px 12px 0 rgb(25 31 40 / 0.06);
+  --shadow-float: 0 -4px 16px 0 rgb(25 31 40 / 0.08);
 
   --font-sans: var(--font-plex), system-ui, sans-serif;
 }
@@ -64,4 +64,5 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.5;
+  word-break: keep-all; /* 한국어를 낱말 단위로 줄바꿈 (글자 중간에서 끊기지 않게) */
 }

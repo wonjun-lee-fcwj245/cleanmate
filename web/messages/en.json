@@ -3,7 +3,7 @@
     "titleLine1": "Cleaning quotes,",
     "titleHighlight": "compare",
     "titleLine2": "in one go",
-    "lead": "Send one request and get quotes from several cleaners.",
+    "lead": "Send one request and get quotes from several cleaners. You can also pick cleaners who speak Korean.",
     "cta": "Request a quote",
     "login": "Log in",
     "signup": "Sign up",
@@ -13,17 +13,22 @@
     "steps": {
       "request": {
         "title": "Send a request",
-        "desc": "Tell us your home size and preferred date"
+        "desc": "Answer 6 short questions. Only your suburb is shown to cleaners."
       },
       "compare": {
         "title": "Compare quotes",
-        "desc": "See prices and reviews from several cleaners"
+        "desc": "See price, inclusions and ratings side by side."
       },
       "book": {
-        "title": "Book",
-        "desc": "Pick the cleaner you like and confirm"
+        "title": "Book and pay by transfer",
+        "desc": "Your booking is confirmed once payment is received."
       }
-    }
+    },
+    "badge": "Cleaning quotes for Sydney's Korean community",
+    "ctaPartner": "Start as a cleaner",
+    "searchPlaceholder": "What cleaning do you need?",
+    "recommended": "Recommended cleaners",
+    "recentReviews": "Recent reviews"
   },
   "auth": {
     "loginTitle": "Log in",
@@ -55,54 +60,66 @@
       "ROLE_NOT_ALLOWED": "This account type is not available",
       "NETWORK": "Cannot reach the server. Please try again later.",
       "UNKNOWN": "Something went wrong. Please try again later."
-    }
+    },
+    "partnerNotice": "After signing up, cleaners upload ABN, ID and liability insurance documents for our team to approve. You can't send quotes until you're approved.",
+    "namePlaceholder": "Jane Kim",
+    "emailPlaceholder": "name@example.com",
+    "passwordPlaceholder": "At least 8 characters",
+    "signupSubmit": "Sign up and start"
   },
   "meta": {
     "description": "Compare cleaning quotes in Sydney"
   },
   "locale": {
     "ko": "한국어",
-    "en": "EN"
+    "en": "EN",
+    "short": {
+      "ko": "KO",
+      "en": "EN"
+    }
   },
   "service": {
     "types": {
       "moveOut": "End of lease",
       "moveIn": "Move-in",
       "regular": "Regular",
-      "deep": "Deep clean",
       "window": "Windows",
       "oven": "Oven",
-      "carpet": "Carpet"
+      "carpet": "Carpet",
+      "general": "General",
+      "office": "Office",
+      "fridge": "Fridge"
     },
     "career": "{years} yrs exp.",
-    "photoLabel": "Photos",
-    "totalQuote": "Total quote",
-    "available": "From {date}",
-    "viewProfile": "View profile",
-    "selected": "Selected"
+    "totalQuote": "Total quote (incl. GST)",
+    "selected": "Selected",
+    "language": {
+      "korean": "Speaks Korean",
+      "english": "English"
+    },
+    "reviewBy": "Customer of {name}"
   },
   "preview": {
-    "title": "Service screen preview",
-    "note": "A look-only screen drawn with the new design rules. Everything here is sample data.",
-    "findTitle": "Find a cleaner",
     "searchPlaceholder": "What cleaning do you need?",
-    "all": "All",
     "recommended": "Recommended cleaners",
-    "more": "See all",
     "compareTitle": "Compare quotes",
-    "requestTitle": "2-bedroom end of lease clean",
-    "requestMeta": "Strathfield · Fri, 8 Jan",
-    "quotesArrived": "3 quotes in",
-    "tabQuotes": "Quotes 3",
-    "tabRequest": "Request",
-    "sortRecommended": "Recommended",
-    "sortPrice": "Lowest price",
-    "sortRating": "Top rated",
     "book": "Book this quote",
-    "tagsTitle": "Status tags",
-    "tagActive": "Awaiting quotes",
-    "tagClosed": "Closed",
-    "tagDone": "Cleaned",
-    "tagProblem": "Issue reported"
+    "back": "Back",
+    "compareHint": "Tap a card to choose, then book below. Extras you asked for: {extras}"
+  },
+  "tabs": {
+    "label": "Main menu",
+    "home": "Home",
+    "requests": "Requests",
+    "bookings": "Bookings",
+    "my": "My"
+  },
+  "me": {
+    "requests": "My requests",
+    "bookings": "My bookings",
+    "places": "My places",
+    "terms": "Guide and terms",
+    "contact": "Contact us",
+    "language": "Language"
   }
 }
